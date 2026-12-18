@@ -1,0 +1,6 @@
+prumo.db
+prumo.db-*
+*.db
+*.db-*
+node_modules/
+.env
