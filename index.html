@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prumo</title>
+<link rel="icon" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prumo">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="auth" hidden>
+  <form id="authForm" class="card" autocomplete="on">
+    <img src="logo.svg" alt="" class="logo">
+    <h1>Prumo<span class="dot">.</span></h1>
+    <p class="sub" id="authSub">Entra na conversa.</p>
+    <label>Nome<input id="fUser" name="username" autocomplete="username" maxlength="20" required></label>
+    <label>Palavra-passe<input id="fPass" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="100" required></label>
+    <label class="check" id="acceptRow" hidden><input type="checkbox" id="fAccept"><span>Tenho 13 anos ou mais e aceito as regras: respeito, sem spam, sem conteúdo ilegal ou ofensivo.</span></label>
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="btn primary" id="authBtn" type="submit">Entrar</button>
+    <button class="link" id="authSwitch" type="button">Ainda não tens conta? Criar conta</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <aside id="side">
+    <div id="sideHead"><b id="srvName">Início</b><span class="icon" id="srvMenu" hidden>⌄</span><div id="srvDrop" hidden></div></div>
+    <div id="sideBody">
+      <nav id="rail" aria-label="Servidores"></nav>
+      <div id="homeNav"><button class="nav on" id="navHome"><span class="ni">⌂</span>Início</button><div class="lbl">Os teus servidores</div><div id="homeSrv"></div></div>
+      <div id="chanList" hidden></div>
+    </div>
+    <div id="vbar" hidden><div id="vbarInfo"><b id="vbarState">Voz ligada</b><small id="vbarName"></small></div><button class="icon" id="vMute" title="Silenciar">🎤</button><button class="icon" id="vDeaf" title="Ensurdecer">🎧</button><button class="icon" id="vLeave" title="Sair da chamada">📞</button></div>
+    <div id="userbar"><span class="av" id="meAv"></span><div class="who2"><b id="meName"></b><small>online</small></div><button class="icon" id="installBtn" title="Instalar a app" hidden>⤓</button><button class="icon" id="logout" title="Sair">⏻</button></div>
+  </aside>
+  <section id="center">
+    <header id="chead">
+      <button class="icon only-m" id="btnSide" aria-label="Menu">☰</button>
+      <b id="cTitle">Início</b>
+      <span class="grow"></span>
+      <button class="btn small" id="btnReports" hidden>Denúncias <span id="repCount"></span></button>
+      <button class="btn small" id="btnMembers" aria-label="Membros" hidden>Membros <span id="onCount"></span></button>
+    </header>
+    <div id="stage">
+      <main id="main" hidden>
+        <div id="msgs" tabindex="0" aria-live="polite"></div>
+        <form id="composer">
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Escreve uma mensagem" enterkeyhint="send"></textarea>
+          <button class="btn primary" type="submit">Enviar</button>
+        </form>
+      </main>
+      <section id="voiceRoom" hidden></section>
+      <main id="home">
+        <div id="homeList"></div>
+        <aside id="homeSide"><h3>Servidores</h3><div id="homeCards"></div></aside>
+      </main>
+      <aside id="members"><h3>Membros</h3><div id="memList"></div></aside>
+    </div>
+  </section>
+  <div id="scrim"></div>
+</div>
+
+<div id="modal" hidden><div class="box" id="modalBox"></div></div>
+<div id="toast" role="status"></div>
+<div id="voiceAudio" hidden></div>
+<script src="app.js"></script>
+<script src="voice.js"></script>
+</body>
+</html>
