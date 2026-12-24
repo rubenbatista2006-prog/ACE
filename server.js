@@ -9,7 +9,11 @@ const { DatabaseSync } = require('node:sqlite');
 const PORT = Number(process.env.PORT) || 3000;
 const DB_FILE = process.env.DB_FILE || path.join(__dirname, 'prumo.db');
 const SECURE = process.env.COOKIE_SECURE === '1'; // põe 1 quando estiver em HTTPS
-const PUBLIC = path.join(__dirname, 'public');
+// Os ficheiros da página ficam em ./public. Se essa pasta não existir (layout "solto", tudo na mesma pasta),
+// servem-se da pasta da app, mas só os ficheiros desta lista: nunca o server.js, o package.json nem a base de dados.
+const WEB_FILES = new Set(['index.html', 'app.css', 'app.js', 'voice.js', 'logo.svg', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']);
+const FLAT = !fs.existsSync(path.join(__dirname, 'public'));
+const PUBLIC = FLAT ? __dirname : path.join(__dirname, 'public');
 
 const db = new DatabaseSync(DB_FILE);
 db.exec(`
@@ -516,8 +520,10 @@ function serveStatic(req, res, pathname) {
   let p = pathname === '/' ? '/index.html' : pathname;
   const file = path.normalize(path.join(PUBLIC, p));
   if (!file.startsWith(PUBLIC + path.sep)) { res.writeHead(403, SEC); return res.end(); }
+  const NF = { 'Content-Type': 'text/plain; charset=utf-8', ...SEC };
+  if (FLAT && (path.dirname(file) !== __dirname || !WEB_FILES.has(path.basename(file)))) { res.writeHead(404, NF); return res.end('Não encontrado'); }
   fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404, SEC); return res.end('Não encontrado'); }
+    if (err) { res.writeHead(404, NF); return res.end('Não encontrado'); }
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...SEC }); res.end(data);
   });
 }
